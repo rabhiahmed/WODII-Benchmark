@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF 
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:wbn="https://triplydb.com/wodii/wodiibenchontology#"
+    xmlns:fabio="http://purl.org/spar/fabio/"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:void="http://rdfs.org/ns/void#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xml:base="https://triplydb.com/wodii/wodiibenchontology">
+
+    <!-- ================================================================== -->
+    <!-- ONTOLOGY DECLARATION                                               -->
+    <!-- ================================================================== -->
+    <owl:Ontology rdf:about="https://triplydb.com/wodii/wodiibenchontology">
+        <rdfs:label xml:lang="en">WODII Benchmark Ontology</rdfs:label>
+        <rdfs:comment xml:lang="en">Ontology for describing RDF datasets, SPARQL endpoints, and related scientific publications with comprehensive benchmarking metrics.</rdfs:comment>
+        <owl:versionInfo>1.0</owl:versionInfo>
+    </owl:Ontology>
+
+    <!-- ================================================================== -->
+    <!-- CLASSES                                                            -->
+    <!-- ================================================================== -->
+    
+    <!-- wbn:Endpoint class -->
+    <owl:Class rdf:about="https://triplydb.com/wodii/wodiibenchontology#Endpoint">
+        <rdfs:label xml:lang="en">Endpoint</rdfs:label>
+        <rdfs:comment xml:lang="en">Represents a SPARQL endpoint for querying RDF datasets.</rdfs:comment>
+    </owl:Class>
+    
+    <!-- wbn:DatasetDomain class (subclass of skos:Concept) -->
+    <owl:Class rdf:about="https://triplydb.com/wodii/wodiibenchontology#DatasetDomain">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdfs:label xml:lang="en">Dataset Domain</rdfs:label>
+        <rdfs:comment xml:lang="en">Represents a thematic domain covered by a dataset (e.g., health care, geography, life sciences).</rdfs:comment>
+    </owl:Class>
+    
+    <!-- Note: dcat:Dataset and fabio:ResearchArticle are defined in external ontologies (DCAT and FaBiO respectively) -->
+
+    <!-- ================================================================== -->
+    <!-- OBJECT PROPERTIES                                                  -->
+    <!-- ================================================================== -->
+    
+    <!-- wbn:epAccess property -->
+    <owl:ObjectProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#epAccess">
+        <rdfs:label xml:lang="en">endpoint access</rdfs:label>
+        <rdfs:comment xml:lang="en">Links an RDF dataset to its corresponding SPARQL endpoint(s), defining the physical or virtual interface for query execution.</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:range rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+    </owl:ObjectProperty>
+    
+    <!-- Note: dcat:theme and dct:isReferencedBy are defined in external ontologies (DCAT and Dublin Core Terms respectively) -->
+
+    <!-- ================================================================== -->
+    <!-- DATA PROPERTIES - GROUPING PROPERTIES                              -->
+    <!-- ================================================================== -->
+    
+    <!-- wbn:epYield grouping property -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#epYield">
+        <rdfs:label xml:lang="en">endpoint yield</rdfs:label>
+        <rdfs:comment xml:lang="en">Groups metrics related to the yield of a SPARQL endpoint.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+    <!-- wbn:epSpeed grouping property -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#epSpeed">
+        <rdfs:label xml:lang="en">endpoint speed</rdfs:label>
+        <rdfs:comment xml:lang="en">Groups metrics related to the processing speed of a SPARQL endpoint.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+    <!-- wbn:epAvailability grouping property -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#epAvailability">
+        <rdfs:label xml:lang="en">endpoint availability</rdfs:label>
+        <rdfs:comment xml:lang="en">Groups metrics related to the availability of a SPARQL endpoint.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+    <!-- wbn:dsStructure grouping property -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#dsStructure">
+        <rdfs:label xml:lang="en">dataset structure</rdfs:label>
+        <rdfs:comment xml:lang="en">Groups metrics related to the structural characteristics of an RDF dataset.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+    <!-- wbn:paperFeatures grouping property -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#paperFeatures">
+        <rdfs:label xml:lang="en">paper features</rdfs:label>
+        <rdfs:comment xml:lang="en">Groups metadata features of a scientific publication.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- ================================================================== -->
+    <!-- DATA PROPERTIES - LEAF PROPERTIES (with subPropertyOf relationships) -->
+    <!-- ================================================================== -->
+    
+    <!-- wbn:epYield sub-properties -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#avgResPerQuery">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epYield"/>
+        <rdfs:label xml:lang="en">average results per query</rdfs:label>
+        <rdfs:comment xml:lang="en">Average number of RDF triples returned per query.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#nullResNbr">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epYield"/>
+        <rdfs:label xml:lang="en">null result count</rdfs:label>
+        <rdfs:comment xml:lang="en">Total count of queries yielding null responses.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#selectNbr">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epYield"/>
+        <rdfs:label xml:lang="en">selection count</rdfs:label>
+        <rdfs:comment xml:lang="en">Total count of executions where the endpoint was selected as candidate data source.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+    <!-- wbn:epSpeed sub-properties -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#avgExecTime">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epSpeed"/>
+        <rdfs:label xml:lang="en">average execution time</rdfs:label>
+        <rdfs:comment xml:lang="en">Endpoint's average execution time.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#oneResExecTime">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epSpeed"/>
+        <rdfs:label xml:lang="en">single result execution time</rdfs:label>
+        <rdfs:comment xml:lang="en">Execution time needed to return a single RDF triple.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#nullResExecTime">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epSpeed"/>
+        <rdfs:label xml:lang="en">null result execution time</rdfs:label>
+        <rdfs:comment xml:lang="en">Execution time needed to return a null result.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+    <!-- wbn:epAvailability sub-properties -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#firstAtmpDate">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epAvailability"/>
+        <rdfs:label xml:lang="en">first attempt date</rdfs:label>
+        <rdfs:comment xml:lang="en">Date of the first recorded endpoint access attempt.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#lastAtmpDate">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epAvailability"/>
+        <rdfs:label xml:lang="en">last attempt date</rdfs:label>
+        <rdfs:comment xml:lang="en">Date of the last recorded endpoint access attempt.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#availabilityFrq">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epAvailability"/>
+        <rdfs:label xml:lang="en">availability frequency</rdfs:label>
+        <rdfs:comment xml:lang="en">Frequency of successful connections to the endpoint.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#unavailabilityFrq">
+        <rdfs:subPropertyOf rdf:resource="https://triplydb.com/wodii/wodiibenchontology#epAvailability"/>
+        <rdfs:label xml:lang="en">unavailability frequency</rdfs:label>
+        <rdfs:comment xml:lang="en">Frequency of unsuccessful connections to the endpoint.</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+    <!-- wbn:dsStructure sub-properties (external properties referenced) -->
+    <!-- void:triples, void:classes, void:properties are defined in VoID ontology -->
+    <!-- dct:title is defined in Dublin Core Terms ontology -->
+    
+    <!-- wbn:paperFeatures sub-properties (external properties referenced) -->
+    <!-- dct:title, dct:issued, dct:identifier are defined in Dublin Core Terms ontology -->
+    
+    <!-- wbn:domainName property -->
+    <owl:DatatypeProperty rdf:about="https://triplydb.com/wodii/wodiibenchontology#domainName">
+        <rdfs:label xml:lang="en">domain name</rdfs:label>
+        <rdfs:comment xml:lang="en">A short descriptive name indicating the domain of interest (e.g., life sciences, geography, or other thematic domains).</rdfs:comment>
+        <rdfs:domain rdf:resource="https://triplydb.com/wodii/wodiibenchontology#DatasetDomain"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+    <!-- External data properties referenced (no redefinition needed) -->
+    <!-- dcat:endpointURL is defined in DCAT ontology -->
+
+    <!-- ================================================================== -->
+    <!-- INDIVIDUALS                                                        -->
+    <!-- ================================================================== -->
+    
+    <!-- UniProt Dataset Individual -->
+    <owl:NamedIndividual rdf:about="https://triplydb.com/wodii/wodiibenchontology#uniprot_ds">
+        <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <wbn:epAccess rdf:resource="https://triplydb.com/wodii/wodiibenchontology#uniprot_ep"/>
+        <dcat:theme rdf:resource="https://triplydb.com/wodii/wodiibenchontology#life_science_domain"/>
+        <dct:isReferencedBy rdf:resource="https://triplydb.com/wodii/wodiibenchontology#uniprot_paper"/>
+        <void:classes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">313</void:classes>
+        <void:properties rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">607</void:properties>
+        <void:triples rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">206618668970</void:triples>
+        <rdfs:comment xml:lang="en">UniProt RDF dataset with benchmarking metrics.</rdfs:comment>
+        <rdfs:label xml:lang="en">UniProt Dataset</rdfs:label>
+    </owl:NamedIndividual>
+    
+    <!-- UniProt SPARQL Endpoint Individual -->
+    <owl:NamedIndividual rdf:about="https://triplydb.com/wodii/wodiibenchontology#uniprot_ep">
+        <rdf:type rdf:resource="https://triplydb.com/wodii/wodiibenchontology#Endpoint"/>
+        <dcat:endpointURL rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://sparql.uniprot.org/sparql/</dcat:endpointURL>
+        <wbn:availabilityFrq rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3</wbn:availabilityFrq>
+        <wbn:avgExecTime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">85257818766.66667</wbn:avgExecTime>
+        <wbn:avgResPerQuery rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50000.33333</wbn:avgResPerQuery>
+        <wbn:firstAtmpDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-03-07T21:30:00</wbn:firstAtmpDate>
+        <wbn:lastAtmpDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-03-07T22:01:00</wbn:lastAtmpDate>
+        <wbn:nullResExecTime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0</wbn:nullResExecTime>
+        <wbn:nullResNbr rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1</wbn:nullResNbr>
+        <wbn:oneResExecTime rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2024991800</wbn:oneResExecTime>
+        <wbn:selectNbr rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</wbn:selectNbr>
+        <wbn:unavailabilityFrq rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0</wbn:unavailabilityFrq>
+        <rdfs:comment xml:lang="en">SPARQL endpoint for the UniProt RDF dataset.</rdfs:comment>
+        <rdfs:label xml:lang="en">UniProt SPARQL Endpoint</rdfs:label>
+    </owl:NamedIndividual>
+    
+    <!-- UniProt Paper Individual -->
+    <owl:NamedIndividual rdf:about="https://triplydb.com/wodii/wodiibenchontology#uniprot_paper">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/ResearchArticle"/>
+        <dct:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">UniProt: the universal protein knowledgebase in 2021</dct:title>
+        <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2021</dct:issued>
+        <dct:identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://doi.org/10.1093/nar/gkaa1100</dct:identifier>        
+        <rdfs:label xml:lang="en">UniProt Research Paper</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- LifeScience domain Individual -->
+    <owl:NamedIndividual rdf:about="https://triplydb.com/wodii/wodiibenchontology#life_science_domain">        
+        <rdf:type rdf:resource="https://triplydb.com/wodii/wodiibenchontology#DatasetDomain"/>
+        <wbn:domainName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Life Science</wbn:domainName>
+        <rdfs:label xml:lang="en">Life Science Domain</rdfs:label>
+    </owl:NamedIndividual>
+
+</rdf:RDF>
