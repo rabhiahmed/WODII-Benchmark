@@ -1,0 +1,178 @@
+# WODII-Bench — competency question query collection
+# Execute each numbered block separately (including its PREFIX declarations).
+# Example IRIs and thresholds are editable; verify against the populated graph.
+# Availability rates are observed percentages, not guarantees of future uptime.
+# Time values use the stored unit; confirm it before interpreting thresholds.
+# CQ10 returns raw stored values, including any missing-value sentinel.
+
+# ========================================================================
+# CQ1: Which RDF datasets belong to a specific thematic domain?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+SELECT DISTINCT ?dataset WHERE {
+  ?dataset a dcat:Dataset ; dcat:theme wbn:life_science_domain .
+} ORDER BY ?dataset
+
+# ========================================================================
+# CQ2: Which SPARQL endpoints provide access to datasets belonging to each thematic domain?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+SELECT DISTINCT ?domain ?domainName ?endpoint WHERE {
+  ?dataset a dcat:Dataset ; dcat:theme ?domain ; wbn:epAccess ?endpoint .
+  ?domain wbn:domainName ?domainName .
+} ORDER BY ?domainName ?endpoint
+
+# ========================================================================
+# CQ3: What are the SPARQL endpoint URLs associated with a given RDF dataset?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+SELECT DISTINCT ?endpoint (STR(?url) AS ?endpointURL)
+WHERE {
+    wbn:uniprot_ds wbn:epAccess ?endpoint .
+    ?endpoint dcat:endpointURL ?url .
+}
+
+# ========================================================================
+# CQ4: Which scientific publications describe a given RDF dataset, and what are their titles, publication years, and DOIs?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+SELECT DISTINCT ?paper ?title ?year ?doi WHERE {
+  wbn:uniprot_ds dct:isReferencedBy ?paper .
+  ?paper a fabio:ResearchArticle ; dct:title ?title ;
+         dct:issued ?year ; dct:identifier ?doi .
+}
+
+# ========================================================================
+# CQ5: What are the numbers of triples, classes, and predicates in a given RDF dataset?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+SELECT ?triples ?classes ?predicates WHERE {
+  wbn:uniprot_ds void:triples ?triples ; void:classes ?classes ;
+                 void:properties ?predicates .
+}
+
+# ========================================================================
+# CQ6: Which RDF datasets satisfy specific structural requirements?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+# Example thresholds: at least 1 million triples, 10 classes and 20 predicates.
+SELECT DISTINCT ?dataset ?triples ?classes ?predicates WHERE {
+  ?dataset a dcat:Dataset ; void:triples ?triples ;
+           void:classes ?classes ; void:properties ?predicates .
+  FILTER(?triples >= 1000000 && ?classes >= 10 && ?predicates >= 20)
+} ORDER BY DESC(?triples)
+
+# ========================================================================
+# CQ7: What are the availability and unavailability frequencies of a given SPARQL endpoint?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+SELECT ?available ?unavailable WHERE {
+  wbn:uniprot_ep wbn:availabilityFrq ?available ;
+                 wbn:unavailabilityFrq ?unavailable .
+}
+
+# ========================================================================
+# CQ8: Which SPARQL endpoints have the highest observed availability rates?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+SELECT ?endpoint ?available ?unavailable ?availabilityRate WHERE {
+  ?endpoint a wbn:Endpoint ; wbn:availabilityFrq ?available ;
+            wbn:unavailabilityFrq ?unavailable .
+  FILTER(?available >= 0 && ?unavailable >= 0 && (?available + ?unavailable) > 0)
+  BIND(100 * ?available / (?available + ?unavailable) AS ?availabilityRate)
+} ORDER BY DESC(?availabilityRate) ?endpoint
+
+# ========================================================================
+# CQ9: Which SPARQL endpoints have the lowest average query execution times?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+SELECT ?endpoint ?avgExecTime WHERE {
+  ?endpoint a wbn:Endpoint ; wbn:avgExecTime ?avgExecTime .
+  FILTER(?avgExecTime > 0)
+} ORDER BY ASC(?avgExecTime) ?endpoint
+
+# ========================================================================
+# CQ10: What are the yield characteristics of a given SPARQL endpoint?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+SELECT ?avgResults ?nullResults ?selectionCount WHERE {
+  wbn:uniprot_ep wbn:avgResPerQuery ?avgResults ;
+                 wbn:nullResNbr ?nullResults ; wbn:selectNbr ?selectionCount .
+}
+
+# ========================================================================
+# CQ11: Which SPARQL endpoints provide access to datasets in a specific thematic domain and satisfy specific performance requirements?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+# Example maximum average execution time: 100 billion stored time units.
+SELECT DISTINCT ?dataset ?endpoint ?avgExecTime WHERE {
+  ?dataset a dcat:Dataset ; dcat:theme wbn:life_science_domain ;
+           wbn:epAccess ?endpoint .
+  ?endpoint wbn:avgExecTime ?avgExecTime .
+  FILTER(?avgExecTime > 0 && ?avgExecTime <= 100000000000)
+} ORDER BY ?avgExecTime
+
+# ========================================================================
+# CQ12: Which RDF data sources satisfy a combination of thematic, structural, availability, processing speed, and yield requirements?
+PREFIX wbn: <https://triplydb.com/wodii/wodiibenchontology#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX void: <http://rdfs.org/ns/void#>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+
+# Illustrative thresholds; adjust before evaluation.
+# Time threshold uses the stored unit; verify that unit before interpreting it.
+SELECT DISTINCT ?dataset ?endpoint ?triples ?classes ?predicates
+       ?availabilityRate ?avgExecTime ?avgResults WHERE {
+  ?dataset a dcat:Dataset ; dcat:theme wbn:life_science_domain ;
+           wbn:epAccess ?endpoint ; void:triples ?triples ;
+           void:classes ?classes ; void:properties ?predicates .
+  ?endpoint wbn:availabilityFrq ?available ; wbn:unavailabilityFrq ?unavailable ;
+            wbn:avgExecTime ?avgExecTime ; wbn:avgResPerQuery ?avgResults .
+  FILTER(?available >= 0 && ?unavailable >= 0 && (?available + ?unavailable) > 0)
+  BIND(100 * ?available / (?available + ?unavailable) AS ?availabilityRate)
+  FILTER(?triples >= 1000000 && ?classes >= 10 && ?predicates >= 20 &&
+         ?availabilityRate >= 90 && ?avgExecTime > 0 &&
+         ?avgExecTime <= 100000000000 && ?avgResults >= 100)
+} ORDER BY DESC(?availabilityRate) ASC(?avgExecTime)
