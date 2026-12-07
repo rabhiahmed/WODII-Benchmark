@@ -1,0 +1,343 @@
+# WODII-Bench supplementary individuals; UniProt excluded.
+# -1 denotes unavailable numerical metrics. Times in ns.
+@prefix wbn: <https://triplydb.com/wodii/wodiibenchontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# OMA
+wbn:oma_ds a dcat:Dataset ;
+    rdfs:label "OMA RDF Dataset"@en ;
+    void:triples 584257425 ;
+    void:classes 50 ;
+    void:properties 205 ;
+    wbn:epAccess wbn:oma_ep .
+
+wbn:oma_ep a wbn:Endpoint ;
+    rdfs:label "OMA SPARQL Endpoint"@en ;
+    dcat:endpointURL <https://sparql.omabrowser.org/sparql/> ;
+    wbn:oneResExecTime "59584400"^^xsd:decimal ;
+    wbn:avgExecTime "180963079066.6666666666666667"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# OrthoDB
+wbn:orthodb_ds a dcat:Dataset ;
+    rdfs:label "OrthoDB RDF Dataset"@en ;
+    void:triples 7859963379 ;
+    void:classes 30495 ;
+    void:properties 170 ;
+    wbn:epAccess wbn:orthodb_ep .
+
+wbn:orthodb_ep a wbn:Endpoint ;
+    rdfs:label "OrthoDB SPARQL Endpoint"@en ;
+    dcat:endpointURL <https://sparql.orthodb.org/sparql> ;
+    wbn:oneResExecTime "178804600"^^xsd:decimal ;
+    wbn:avgExecTime "126672914933.3333333333333333"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# Rhea
+wbn:rhea_ds a dcat:Dataset ;
+    rdfs:label "Rhea RDF Dataset"@en ;
+    void:triples 5383683 ;
+    void:classes 0 ;
+    void:properties 0 ;
+    wbn:epAccess wbn:rhea_ep .
+
+wbn:rhea_ep a wbn:Endpoint ;
+    rdfs:label "Rhea SPARQL Endpoint"@en ;
+    dcat:endpointURL <https://sparql.rhea-db.org/sparql> ;
+    wbn:oneResExecTime "1120486200"^^xsd:decimal ;
+    wbn:avgExecTime "114708355466.6666666666666667"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# WikiPathways
+wbn:wikipathways_ds a dcat:Dataset ;
+    rdfs:label "WikiPathways RDF Dataset"@en ;
+    void:triples 11500599 ;
+    void:classes 58 ;
+    void:properties 275 ;
+    wbn:epAccess wbn:wikipathways_ep .
+
+wbn:wikipathways_ep a wbn:Endpoint ;
+    rdfs:label "WikiPathways SPARQL Endpoint"@en ;
+    dcat:endpointURL <https://sparql.wikipathways.org/sparql> ;
+    wbn:oneResExecTime "76840400"^^xsd:decimal ;
+    wbn:avgExecTime "39286845800"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# OpenCitations
+wbn:opencitations_ds a dcat:Dataset ;
+    rdfs:label "OpenCitations RDF Dataset"@en ;
+    void:triples 9343159423 ;
+    void:classes 1 ;
+    void:properties 4 ;
+    wbn:epAccess wbn:opencitations_ep .
+
+wbn:opencitations_ep a wbn:Endpoint ;
+    rdfs:label "OpenCitations SPARQL Endpoint"@en ;
+    dcat:endpointURL <https://opencitations.net/sparql> ;
+    wbn:oneResExecTime "205788000"^^xsd:decimal ;
+    wbn:avgExecTime "179311523766.6666666666666667"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# MAKG
+wbn:makg_ds a dcat:Dataset ;
+    rdfs:label "MAKG RDF Dataset"@en ;
+    void:triples -1 ;
+    void:classes -1 ;
+    void:properties -1 ;
+    wbn:epAccess wbn:makg_ep .
+
+wbn:makg_ep a wbn:Endpoint ;
+    rdfs:label "MAKG SPARQL Endpoint"@en ;
+    dcat:endpointURL <http://makg.org/sparql> ;
+    wbn:oneResExecTime "558402700"^^xsd:decimal ;
+    wbn:avgExecTime "204607629566.6666666666666667"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# Lodestar
+wbn:lodestar_ds a dcat:Dataset ;
+    rdfs:label "Lodestar RDF Dataset"@en ;
+    void:triples 773226 ;
+    void:classes 2 ;
+    void:properties 27 ;
+    wbn:epAccess wbn:lodestar_ep .
+
+wbn:lodestar_ep a wbn:Endpoint ;
+    rdfs:label "Lodestar SPARQL Endpoint"@en ;
+    dcat:endpointURL <http://linkeddata.fh-htwchur.ch/lodestar/sparql> ;
+    wbn:oneResExecTime "203990900"^^xsd:decimal ;
+    wbn:avgExecTime "900895433.3333333333333333333"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# Jamendo
+wbn:jamendo_ds a dcat:Dataset ;
+    rdfs:label "Jamendo RDF Dataset"@en ;
+    void:triples 1385598 ;
+    void:classes 13 ;
+    void:properties 26 ;
+    wbn:epAccess wbn:jamendo_ep .
+
+wbn:jamendo_ep a wbn:Endpoint ;
+    rdfs:label "Jamendo SPARQL Endpoint"@en ;
+    dcat:endpointURL <http://dbtune.org/jamendo/sparql> ;
+    wbn:oneResExecTime "59624500"^^xsd:decimal ;
+    wbn:avgExecTime "27287446566.66666666666666667"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# DBpedia
+wbn:dbpedia_ds a dcat:Dataset ;
+    rdfs:label "DBpedia RDF Dataset"@en ;
+    void:triples 1320523634 ;
+    void:classes 894 ;
+    void:properties -1 ;
+    wbn:epAccess wbn:dbpedia_ep .
+
+wbn:dbpedia_ep a wbn:Endpoint ;
+    rdfs:label "DBpedia SPARQL Endpoint"@en ;
+    dcat:endpointURL <https://dbpedia.org/sparql> ;
+    wbn:oneResExecTime "613957700"^^xsd:decimal ;
+    wbn:avgExecTime "11045619066.66666666666666667"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# Europeana
+wbn:europeana_ds a dcat:Dataset ;
+    rdfs:label "Europeana RDF Dataset"@en ;
+    void:triples 6029305630 ;
+    void:classes -1 ;
+    void:properties -1 ;
+    wbn:epAccess wbn:europeana_ep .
+
+wbn:europeana_ep a wbn:Endpoint ;
+    rdfs:label "Europeana SPARQL Endpoint"@en ;
+    dcat:endpointURL <https://sparql.europeana.eu/> ;
+    wbn:oneResExecTime "161228500"^^xsd:decimal ;
+    wbn:avgExecTime "348539200"^^xsd:decimal ;
+    wbn:avgResPerQuery "50000.33333333333333333333333"^^xsd:decimal ;
+    wbn:selectNbr 3 ;
+    wbn:nullResNbr -1 ;
+    wbn:nullResExecTime "-1"^^xsd:decimal ;
+    wbn:availabilityFrq "6"^^xsd:decimal ;
+    wbn:unavailabilityFrq "0"^^xsd:decimal ;
+    wbn:firstAtmpDate "2026-12-07T00:00:00"^^xsd:dateTime ;
+    wbn:lastAtmpDate "2026-12-07T21:00:00"^^xsd:dateTime .
+
+# Bibliographic and thematic metadata from manuscript (5), Table 2 and references.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+
+# Life Science domain is already defined in the OWL file.
+
+wbn:scientific_publications_domain a wbn:DatasetDomain ;
+    wbn:domainName "Scientific Publications"^^xsd:string ;
+    rdfs:label "Scientific Publications"@en .
+
+wbn:geographic_domain a wbn:DatasetDomain ;
+    wbn:domainName "Geography"^^xsd:string ;
+    rdfs:label "Geography"@en .
+
+wbn:media_domain a wbn:DatasetDomain ;
+    wbn:domainName "Media"^^xsd:string ;
+    rdfs:label "Media"@en .
+
+wbn:cross_domain a wbn:DatasetDomain ;
+    wbn:domainName "Cross-domain"^^xsd:string ;
+    rdfs:label "Cross-domain"@en .
+
+wbn:oma_ds dcat:theme wbn:life_science_domain ;
+    dct:isReferencedBy wbn:oma_paper .
+
+# Manuscript reference [41]
+wbn:oma_paper a fabio:ResearchArticle ;
+    dct:title "OMA orthology in 2021: website overhaul, conserved isoforms, ancestral gene order and more"^^xsd:string ;
+    dct:issued "2021"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.1093/nar/gkaa1007"^^xsd:string .
+
+wbn:orthodb_ds dcat:theme wbn:life_science_domain ;
+    dct:isReferencedBy wbn:orthodb_paper .
+
+# Manuscript reference [42]
+wbn:orthodb_paper a fabio:ResearchArticle ;
+    dct:title "OrthoDB v11: annotation of orthologs in the widest sampling of organismal diversity"^^xsd:string ;
+    dct:issued "2023"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.1093/nar/gkac998"^^xsd:string .
+
+wbn:rhea_ds dcat:theme wbn:life_science_domain ;
+    dct:isReferencedBy wbn:rhea_paper .
+
+# Manuscript reference [43]
+wbn:rhea_paper a fabio:ResearchArticle ;
+    dct:title "Rhea, the reaction knowledgebase in 2022"^^xsd:string ;
+    dct:issued "2022"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.1093/nar/gkab1016"^^xsd:string .
+
+wbn:wikipathways_ds dcat:theme wbn:life_science_domain ;
+    dct:isReferencedBy wbn:wikipathways_paper .
+
+# Manuscript reference [45]
+wbn:wikipathways_paper a fabio:ResearchArticle ;
+    dct:title "WikiPathways: connecting communities"^^xsd:string ;
+    dct:issued "2021"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.1093/nar/gkaa1024"^^xsd:string .
+
+wbn:opencitations_ds dcat:theme wbn:scientific_publications_domain ;
+    dct:isReferencedBy wbn:opencitations_paper .
+
+# Manuscript reference [46]
+wbn:opencitations_paper a fabio:ResearchArticle ;
+    dct:title "OpenCitations, an infrastructure organization for open scholarship"^^xsd:string ;
+    dct:issued "2020"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.1162/qss_a_00023"^^xsd:string .
+
+wbn:makg_ds dcat:theme wbn:scientific_publications_domain ;
+    dct:isReferencedBy wbn:makg_paper .
+
+# Manuscript reference [47]
+wbn:makg_paper a fabio:ResearchArticle ;
+    dct:title "The Microsoft Academic Knowledge Graph: A Linked Data Source with 8 Billion Triples of Scholarly Data"^^xsd:string ;
+    dct:issued "2019"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.1007/978-3-030-30796-7_8"^^xsd:string .
+
+wbn:lodestar_ds dcat:theme wbn:geographic_domain ;
+    dct:isReferencedBy wbn:lodestar_paper .
+
+# Manuscript reference [6] (related benchmark paper, not original dataset publication)
+wbn:lodestar_paper a fabio:ResearchArticle ;
+    dct:title "Evaluating Geospatial RDF Stores Using the Benchmark Geographica 2"^^xsd:string ;
+    dct:issued "2021"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.1007/s13740-021-00118-x"^^xsd:string .
+
+wbn:jamendo_ds dcat:theme wbn:media_domain ;
+    dct:isReferencedBy wbn:jamendo_paper1, wbn:jamendo_paper2 .
+
+# Manuscript reference [50]
+wbn:jamendo_paper1 a fabio:ResearchArticle ;
+    dct:title "Automatic Interlinking of Music Datasets on the Semantic Web."^^xsd:string ;
+    dct:issued "2008"^^xsd:gYear .
+
+# Manuscript reference [51]
+wbn:jamendo_paper2 a fabio:ResearchArticle ;
+    dct:title "The mtg-jamendo dataset for automatic music tagging"^^xsd:string ;
+    dct:issued "2019"^^xsd:gYear .
+
+wbn:dbpedia_ds dcat:theme wbn:cross_domain ;
+    dct:isReferencedBy wbn:dbpedia_paper .
+
+# Manuscript reference [54]
+wbn:dbpedia_paper a fabio:ResearchArticle ;
+    dct:title "DBpedia: A Nucleus for a Web of Open Data"^^xsd:string ;
+    dct:issued "2007"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.1007/978-3-540-76298-0_52"^^xsd:string .
+
+wbn:europeana_ds dcat:theme wbn:cross_domain ;
+    dct:isReferencedBy wbn:europeana_paper .
+
+# Manuscript reference [55]
+wbn:europeana_paper a fabio:ResearchArticle ;
+    dct:title "Europeana Linked Open Data – data.europeana.eu"^^xsd:string ;
+    dct:issued "2013"^^xsd:gYear ;
+    dct:identifier "https://doi.org/10.3233/SW-120092"^^xsd:string .
