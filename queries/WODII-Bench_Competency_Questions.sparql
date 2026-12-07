@@ -1,9 +1,4 @@
 # WODII-Bench — competency question query collection
-# Execute each numbered block separately (including its PREFIX declarations).
-# Example IRIs and thresholds are editable; verify against the populated graph.
-# Availability rates are observed percentages, not guarantees of future uptime.
-# Time values use the stored unit; confirm it before interpreting thresholds.
-# CQ10 returns raw stored values, including any missing-value sentinel.
 
 # ========================================================================
 # CQ1: Which RDF datasets belong to a specific thematic domain?
